@@ -3,6 +3,7 @@
 #include "FocPID.h"
 #include "FocTrigTable.h"
 #include "FocCurrent.h"
+#include "FocFilter.h"
 #include "Sensor_Tamagawa.h"
 #include "Motor.h"
 #include "Com.h"
@@ -21,6 +22,7 @@
 #define MOTOR_SPEED_LQ                         (0.00028F)    /**< Q轴电感 单位：H */
 #define MOTOR_SPEED_FLUX                       (0.011F)    /**< 磁链 单位：Wb */
 #define MOTOR_SPEED_POWER_FILTER_ALPHA         (0.00626F)    /**< 功率滤波系数 */
+#define MOTOR_SPEED_RPM_FILTER_ALPHA           (0.05912F)
 #define MOTOR_SPEED_MIN_INPUT_POWER_W          (1.0F)        /**< 最小有效输入功率 */
 
 
@@ -83,6 +85,7 @@ typedef struct
 } Motor_SpeedStateType;
 
 static Motor_SpeedStateType Motor_Speed_State;
+static LPF_Filter Motor_Speed_RpmFilter = {0};
 
 /**
  * @brief 斜坡函数。
@@ -137,6 +140,8 @@ static void Motor_Speed_ResetState(void)
     Motor_Speed_State.SensorZeroCalibrated = Sensor_Tamagawa_IsElectricalOffsetValid();
     Motor_Speed_State.SpeedReferenceRpm = MOTOR_SPEED_REFERENCE_RPM_DEFAULT;
     Motor_Speed_State.SpeedLoopTick = 0U;
+    FocLpf_Init(&Motor_Speed_RpmFilter,
+                MOTOR_SPEED_RPM_FILTER_ALPHA);
     PID_Reset();
 }
 
@@ -215,7 +220,7 @@ static void Motor_Speed_FocRun(void)
     Pwm_Set_UVW_CCR(Motor_Speed_State.PwmCompare.compare_u,
                     Motor_Speed_State.PwmCompare.compare_v,
                     Motor_Speed_State.PwmCompare.compare_w);
-    // debug[0] = Motor_IF_State.Current.phase_u;
+    //  debug[0] = Motor_Speed_State.Current.phase_u;
     // debug[1] = Motor_IF_State.Current.phase_v;
     // debug[2] = Motor_IF_State.Current.phase_w;
     // debug[0] = Motor_IF_State.DifferentialElectricalSpeed;
@@ -223,10 +228,10 @@ static void Motor_Speed_FocRun(void)
     // debug[0] = Motor_IF_State.PwmCompare.compare_u;
     // debug[1] = Motor_IF_State.PwmCompare.compare_v;
     // debug[2] = Motor_IF_State.PwmCompare.compare_w;  
-    debug[0] = Motor_Speed_State.ElectricalSpeed;
-    debug[1] = Motor_Speed_State.ElectricalFrequencyHz;
-    debug[2] = Motor_Speed_State.MotorSpeedRpm;       
-    Com_Uart_SendJustFloat(debug, 3);
+//    debug[0] = Motor_Speed_State.ElectricalSpeed;
+    // debug[1] = Motor_Speed_State.ElectricalFrequencyHz;
+    // debug[2] = Motor_Speed_State.MotorSpeedRpm;       
+  //  Com_Uart_SendJustFloat(debug, 3);
 }
 
 /**
@@ -270,11 +275,12 @@ static void Motor_Speed_RunCurrentLoop(void)
     Motor_Speed_State.ElectricalSpeed = Sensor_Tamagawa_GetElectricalAngularSpeedRadS();/*获取当前角速度*/
     Motor_Speed_State.ElectricalFrequencyHz =Motor_Speed_State.ElectricalSpeed / MOTOR_SPEED_TWO_PI;/*获取电气频率*/
     Motor_Speed_State.MotorSpeedRpm = Sensor_Tamagawa_GetMotorSpeedRpm(MOTOR_SPEED_POLE_PAIRS,Motor_Speed_State.ElectricalSpeed);/*获取当前电机转速*/
-
+    FocLpf_Update(&Motor_Speed_RpmFilter, Motor_Speed_State.MotorSpeedRpm);/*低通滤波*/
     Motor_Speed_State.SpeedLoopTick++;
     /*1ms更新一次*/
     if (Motor_Speed_State.SpeedLoopTick >= MOTOR_SPEED_LOOP_DIVIDER)
     {
+        
         Motor_Speed_State.SpeedLoopTick = 0U;
         Motor_Speed_State.IdReferenceA = 0.0F;
         Speed_PID_Calc(Motor_Speed_State.SpeedReferenceRpm,
@@ -282,6 +288,10 @@ static void Motor_Speed_RunCurrentLoop(void)
                        &Speed_InitStructure,
                        MOTOR_SPEED_LOOP_PERIOD_S,
                        &Motor_Speed_State.IqReferenceA);
+        debug[0] = Motor_Speed_State.Current.phase_u;
+        debug[1] = Motor_Speed_State.SpeedReferenceRpm;
+        debug[2] = Motor_Speed_State.MotorSpeedRpm;   
+        Com_Uart_SendJustFloat(debug, 3);             
     }
 
     /*如果电机转速大于补偿阈值*/
