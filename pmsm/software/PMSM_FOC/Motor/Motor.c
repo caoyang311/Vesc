@@ -34,7 +34,7 @@ void Motor_Init(void)
     Motor_Position_Init();
     Motor_Identification_Init();
     FocLpf_Init(&Motor_DcBusVoltageFilter, 0.00626F);
-    Motor_CurrentMode = MOTOR_MODE_IF;
+    Motor_CurrentMode = MOTOR_MODE_VF;
     Motor_IsRunning = false;
     Motor_DcBusVoltageV = 0.0F;
     Adc_Start();/*启动ADC转换*/
