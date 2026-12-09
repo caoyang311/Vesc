@@ -152,12 +152,8 @@ void Rs485_RxEventHandler(uint16_t size)
  * @brief 处理 UART DMA 发送完成事件
  * @param huart UART 处理柄
  */
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+void Rs485_TxCpltHandler(void)
 {
-    if ((huart != (UART_HandleTypeDef *)0) &&
-        (huart->Instance == rs485Huart->Instance))
-    {
         s_txBusy = 0U;
         Rs485_StartRxDma();/* 重新启动接收 DMA */
-    }
 }

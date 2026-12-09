@@ -98,24 +98,13 @@ static void Com_OnFrameReceived(const uint8_t *data, uint16_t len) {
 }
 
 /**
- * @brief UART接收事件回调
+ * @brief UART接收事件业务处理入口
  *
- * 由HAL在DMA半传输、全传输或UART空闲事件时调用。
+ * 由统一HAL回调入口在DMA半传输、全传输或UART空闲事件时调用。
  */
-void HAL_UARTEx_RxEventCallback(
-    UART_HandleTypeDef *huart,
-    uint16_t size)
+void Com_RxEventHandler(uint16_t size)
 {
-    if ((huart != (UART_HandleTypeDef *)0) &&
-        (huart->Instance == s_transport.huart->Instance))
-    {
-        UartTransport_RxEventHandler(&s_transport, size);
-    }
-    else if ((huart != (UART_HandleTypeDef *)0) &&
-             (huart->Instance == USART3))
-    {
-        Rs485_RxEventHandler(size);
-    }
+    UartTransport_RxEventHandler(&s_transport, size);
 }
 
 

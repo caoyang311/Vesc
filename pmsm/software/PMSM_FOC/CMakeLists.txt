@@ -55,6 +55,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Sensor/Sensor_Tamagawa.c
     ${CMAKE_CURRENT_SOURCE_DIR}/System/System.c
     ${CMAKE_CURRENT_SOURCE_DIR}/System/SystemTime.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/System/server_callback.c
     ${CMAKE_CURRENT_SOURCE_DIR}/System/TaskManager.c
     ${CMAKE_CURRENT_SOURCE_DIR}/System/TaskConfig.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Motor/Motor.c
