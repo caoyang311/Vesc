@@ -81,7 +81,7 @@ float Motor_GetDcBusVoltage(void)
 {
     Adc_ValueType adc_value = 0U;
 
-    Adc_ReadChannel(ADC1_DC_BUS_VOLTAGE_INDEX, &adc_value);
+    Adc_ReadChannel(ADC_CH_ID_DC_BUS_VOLTAGE, &adc_value);
     
         Motor_DcBusVoltageV =
             ((float)adc_value * MOTOR_ADC_REFERENCE_VOLTAGE_V /

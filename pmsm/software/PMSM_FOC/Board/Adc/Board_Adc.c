@@ -11,19 +11,8 @@
 #include <stddef.h>
 
 
-static volatile Adc_ValueType Adc1_DmaBuffer[ADC1_CHANNEL_COUNT] = {0};
-static volatile Adc_ValueType Adc2_DmaBuffer[ADC2_CHANNEL_COUNT] = {0};
-
-
-/* 保存 DMA 缓冲区元素地址，读取时直接获取最新采样值。 */
-static const volatile Adc_ValueType *const Adc_Signals[ADC_CH_ID_COUNT] =
-{
-    [ADC_CH_ID_PHASE_U_CURRENT] = &Adc2_DmaBuffer[ADC2_PHASE_U_CURRENT_INDEX],
-    [ADC_CH_ID_PHASE_V_CURRENT] = &Adc2_DmaBuffer[ADC2_PHASE_V_CURRENT_INDEX],
-    [ADC_CH_ID_PHASE_W_CURRENT] = &Adc2_DmaBuffer[ADC2_PHASE_W_CURRENT_INDEX],
-    [ADC_CH_ID_DC_BUS_VOLTAGE] = &Adc1_DmaBuffer[ADC1_DC_BUS_VOLTAGE_INDEX],
-    [ADC_CH_ID_POWER_STAGE_TEMP] = &Adc1_DmaBuffer[ADC1_POWER_STAGE_TEMP_INDEX]
-};
+static  Adc_ValueType Adc1_DmaBuffer[ADC1_CHANNEL_COUNT] = {0};
+static  Adc_ValueType Adc2_DmaBuffer[ADC2_CHANNEL_COUNT] = {0};
 
 void Adc_Init(void)
 {
@@ -94,14 +83,32 @@ void Adc_Stop(void)
 
 void Adc_ReadChannel(Adc_ChannelType ChannelId, Adc_ValueType *Value)
 {
-    *Value = *Adc_Signals[ChannelId];
+    switch (ChannelId)
+    {
+    case ADC_CH_ID_PHASE_U_CURRENT:
+        *Value = Adc2_DmaBuffer[ADC2_PHASE_U_CURRENT_INDEX];
+        break;
+    case ADC_CH_ID_PHASE_V_CURRENT:
+        *Value = Adc2_DmaBuffer[ADC2_PHASE_V_CURRENT_INDEX];
+        break;
+    case ADC_CH_ID_PHASE_W_CURRENT:
+        *Value = Adc2_DmaBuffer[ADC2_PHASE_W_CURRENT_INDEX];
+        break;
+    case ADC_CH_ID_DC_BUS_VOLTAGE:
+        *Value = Adc1_DmaBuffer[ADC1_DC_BUS_VOLTAGE_INDEX];
+        break;
+    case ADC_CH_ID_POWER_STAGE_TEMP:
+        *Value = Adc1_DmaBuffer[ADC1_POWER_STAGE_TEMP_INDEX];
+        break;
+    default:
+        break;
+    }
 }
 
 /** @brief 按 ADC 实例分别处理 DMA 完成，电流控制仅由 ADC2 调度。 */
-void Adc_ConvCpltHandler(ADC_HandleTypeDef *hadc)
+void Adc_ConvCpltHandler(void)
 {
-    if ((hadc == &hadc2))
-    {
+
         Dio_WriteChannel(DIO_CHANNEL_TEST, STD_HIGH);
 
         if (Motor_GetMode() == MOTOR_MODE_VF)
@@ -124,6 +131,5 @@ void Adc_ConvCpltHandler(ADC_HandleTypeDef *hadc)
         {
         }
         Dio_WriteChannel(DIO_CHANNEL_TEST, STD_LOW);
-    }
 }
 

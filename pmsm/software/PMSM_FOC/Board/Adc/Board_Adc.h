@@ -52,7 +52,7 @@ void Adc2_Stop(void);
 void Adc_ReadChannel(Adc_ChannelType ChannelId, Adc_ValueType *Value);
 
 /** @brief 由统一回调模块转发的 ADC DMA 完成事件。 */
-void Adc_ConvCpltHandler(ADC_HandleTypeDef *hadc);
+void Adc_ConvCpltHandler(void);
 
 #ifdef __cplusplus
 }

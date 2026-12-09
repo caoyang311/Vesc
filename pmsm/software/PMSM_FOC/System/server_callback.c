@@ -12,7 +12,10 @@
 /** @brief 转发 ADC 规则组 DMA 完成事件。 */
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
-    
+    if ((hadc->Instance == ADC2))    
+    {
+        Adc_ConvCpltHandler();
+    }
 }
 
 /** @brief 转发定时器周期事件。 */

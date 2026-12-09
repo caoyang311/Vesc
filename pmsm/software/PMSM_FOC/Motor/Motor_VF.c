@@ -121,9 +121,10 @@ static void Motor_VF_OutputVoltage(float voltage_d, float voltage_q)
                            &Motor_VfState.PwmCompare);
     }
 
-    Pwm_Set_UVW_CCR(Motor_VfState.PwmCompare.compare_u,
-                    Motor_VfState.PwmCompare.compare_v,
-                    Motor_VfState.PwmCompare.compare_w);
+    // Pwm_Set_UVW_CCR(Motor_VfState.PwmCompare.compare_u,
+    //                 Motor_VfState.PwmCompare.compare_v,
+    //                 Motor_VfState.PwmCompare.compare_w);
+    Pwm_Set_UVW_CCR(4200U,4200U,4200U);    
     debug[0] = Motor_VfState.PwmCompare.compare_u;
     debug[1] = Motor_VfState.PwmCompare.compare_v;
     debug[2] = Motor_VfState.PwmCompare.compare_w;
