@@ -7,6 +7,7 @@
 #include "Pwm.h"
 #include "Dio.h"
 #include "Board_Adc.h"
+#include "Adc_Config.h"
 #include "Sensor_Tamagawa.h"
 #include "FocFilter.h"
 
@@ -37,7 +38,6 @@ void Motor_Init(void)
     Motor_IsRunning = false;
     Motor_DcBusVoltageV = 0.0F;
     Adc_Start();/*启动ADC转换*/
-    Pwm_StartAdcTrigger();/*开启定时器触发ADC转换*/
     //Sensor_Tamagawa_RequestAngle();/*读取电机初始角度*/
 }
 /**
@@ -81,14 +81,14 @@ float Motor_GetDcBusVoltage(void)
 {
     Adc_ValueType adc_value = 0U;
 
-    if (Adc_ReadChannel(ADC_CH_ID_DC_BUS_VOLTAGE, &adc_value) == ADC_RESULT_OK)
-    {
+    Adc_ReadChannel(ADC1_DC_BUS_VOLTAGE_INDEX, &adc_value);
+    
         Motor_DcBusVoltageV =
             ((float)adc_value * MOTOR_ADC_REFERENCE_VOLTAGE_V /
              MOTOR_ADC_RESOLUTION_COUNT) *
             ((MOTOR_DC_BUS_R_TOP_OHM + MOTOR_DC_BUS_R_BOTTOM_OHM) /
              MOTOR_DC_BUS_R_BOTTOM_OHM);
-    }
+    
     return FocLpf_Update(&Motor_DcBusVoltageFilter, Motor_DcBusVoltageV);
 }
 /**

@@ -67,15 +67,15 @@ void FocCurrent_CalibrateBiasVoltage(void)
     
     if(sample_index < FOC_CURRENT_BIAS_SAMPLE_COUNT)
     {
-        if ((Adc_ReadChannel(ADC_CH_ID_PHASE_U_CURRENT, &adc_u) == ADC_RESULT_OK) &&
-            (Adc_ReadChannel(ADC_CH_ID_PHASE_V_CURRENT, &adc_v) == ADC_RESULT_OK) &&
-            (Adc_ReadChannel(ADC_CH_ID_PHASE_W_CURRENT, &adc_w) == ADC_RESULT_OK))
-        {
-            sum_u += (uint32_t)adc_u;
-            sum_v += (uint32_t)adc_v;
+        Adc_ReadChannel(ADC_CH_ID_PHASE_U_CURRENT, &adc_u);
+        Adc_ReadChannel(ADC_CH_ID_PHASE_V_CURRENT, &adc_v);
+        Adc_ReadChannel(ADC_CH_ID_PHASE_W_CURRENT, &adc_w);
+
+        sum_u += (uint32_t)adc_u;
+        sum_v += (uint32_t)adc_v;
             sum_w += (uint32_t)adc_w;
             sample_index++;
-        }
+        
     }
     else
     {
@@ -113,9 +113,9 @@ void FocCurrent_SamplePhaseCurrent(Foc_PhaseCurrentType * phase_current)
     if ((sector == 1U) || (sector == 6U))
     {
         /* Sector 1/6：U相低端导通时间最短，采样V、W相。 */
-        if ((Adc_ReadChannel(ADC_CH_ID_PHASE_V_CURRENT, &adc_v) == ADC_RESULT_OK) &&
-            (Adc_ReadChannel(ADC_CH_ID_PHASE_W_CURRENT, &adc_w) == ADC_RESULT_OK))
-        {
+         Adc_ReadChannel(ADC_CH_ID_PHASE_V_CURRENT, &adc_v);
+         Adc_ReadChannel(ADC_CH_ID_PHASE_W_CURRENT, &adc_w);
+        
             result.phase_v = -FocCurrent_AdcToCurrent(
                 adc_v, FocCurrent_BiasValue.phase_v_bias_value);
             result.phase_w = -FocCurrent_AdcToCurrent(
@@ -129,17 +129,13 @@ void FocCurrent_SamplePhaseCurrent(Foc_PhaseCurrentType * phase_current)
                                            result.phase_w);
             FocCurrent_Current = result;
             *phase_current = result;
-        }
-        else
-        {
-        }
     }
     else if ((sector == 2U) || (sector == 3U))
     {
         /* Sector 2/3：V相低端导通时间最短，采样U、W相。 */
-        if ((Adc_ReadChannel(ADC_CH_ID_PHASE_U_CURRENT, &adc_u) == ADC_RESULT_OK) &&
-            (Adc_ReadChannel(ADC_CH_ID_PHASE_W_CURRENT, &adc_w) == ADC_RESULT_OK))
-        {
+         Adc_ReadChannel(ADC_CH_ID_PHASE_U_CURRENT, &adc_u);
+         Adc_ReadChannel(ADC_CH_ID_PHASE_W_CURRENT, &adc_w);
+        
             result.phase_u = -FocCurrent_AdcToCurrent(
                 adc_u, FocCurrent_BiasValue.phase_u_bias_value);
             result.phase_w = -FocCurrent_AdcToCurrent(
@@ -153,17 +149,13 @@ void FocCurrent_SamplePhaseCurrent(Foc_PhaseCurrentType * phase_current)
                                            result.phase_w);
             FocCurrent_Current = result;
             *phase_current = result;
-        }
-        else
-        {
-        }
     }
     else if ((sector == 4U) || (sector == 5U))
     {
         /* Sector 4/5：W相低端导通时间最短，采样U、V相。 */
-        if ((Adc_ReadChannel(ADC_CH_ID_PHASE_U_CURRENT, &adc_u) == ADC_RESULT_OK) &&
-            (Adc_ReadChannel(ADC_CH_ID_PHASE_V_CURRENT, &adc_v) == ADC_RESULT_OK))
-        {
+         Adc_ReadChannel(ADC_CH_ID_PHASE_U_CURRENT, &adc_u);
+         Adc_ReadChannel(ADC_CH_ID_PHASE_V_CURRENT, &adc_v);
+        
             result.phase_u = -FocCurrent_AdcToCurrent(
                 adc_u, FocCurrent_BiasValue.phase_u_bias_value);
             result.phase_v = -FocCurrent_AdcToCurrent(
@@ -177,10 +169,6 @@ void FocCurrent_SamplePhaseCurrent(Foc_PhaseCurrentType * phase_current)
                                            result.phase_w);
             FocCurrent_Current = result;
             *phase_current = result;
-        }
-        else
-        {
-        }
     }
     else
     {

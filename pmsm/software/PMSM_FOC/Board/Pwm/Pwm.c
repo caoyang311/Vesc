@@ -189,23 +189,3 @@ void Pwm_Set_UVW_CCR(uint16_t U_value, uint16_t V_value, uint16_t W_value)
   Pwm_SetCCR(PWM_PHASE_V, V_value);
   Pwm_SetCCR(PWM_PHASE_W, W_value);
 }
-
-/*
- * @brief 开启ADC触发
- * 
- * @return void
- */
-void Pwm_StartAdcTrigger(void)
-{
-   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 8400-2U);
-   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);
-}
-/*
- * @brief 关闭ADC触发
- * 
- * @return void
- */
-void Pwm_StopAdcTrigger(void)
-{
-   HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_4);
-}

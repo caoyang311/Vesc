@@ -29,5 +29,6 @@ uint8_t Rs485_FrameAvailable(void);
 rs485_status_t Rs485_GetFrame(uint8_t *out_buf, uint16_t *out_len);
 void Rs485_FlushRx(void);
 void Rs485_RxEventHandler(uint16_t size);
+void Rs485_TxCpltHandler(void);
 
 #endif /* BOARD_485_H */

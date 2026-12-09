@@ -20,6 +20,7 @@ extern "C" {
 extern float debug[3];  /**< 调试数据 */
 
 void Com_Uart_Init(UART_HandleTypeDef *huart);
+void Com_RxEventHandler(uint16_t size);
 void Com_RX_MainFunction(void);                /* 主循环调用 */
 void Com_TX_MainFunction(void);                /* 主循环调用 */
 

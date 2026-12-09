@@ -5,7 +5,6 @@
 #include "SystemTime.h"
 
 #include "tim.h"
-#include "Sensor_Tamagawa.h"
 /* 系统时间计数器，单位为毫秒。 */
 static volatile uint32_t SystemTime_TickMs = 0U;
 /**
@@ -33,25 +32,7 @@ uint32_t SystemTime_GetTimeMs(void)
 /**
  * @brief 处理 1ms 时间中断。
  */
-static void SystemTime_Notification1ms(void)
+void SystemTime_Notification1ms(void)
 {
     SystemTime_TickMs++;
-}
-/**
- * @brief 处理 TIM6 定时器中断。
- * @param[in] TimHandle 定时器句柄。
- */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *TimHandle)
-{
-  if ((TimHandle != (TIM_HandleTypeDef *)0) &&
-      (TimHandle->Instance == TIM6))
-  {
-    SystemTime_Notification1ms();
-    Sensor_Tamagawa_RequestAngle();/*请求角度*/
-    Sensor_Tamagawa_ProcessAngle();/*处理角度*/
-  }
-  else
-  {
-    /* 其他定时器事件不在系统时间模块中处理。 */
-  }
 }
