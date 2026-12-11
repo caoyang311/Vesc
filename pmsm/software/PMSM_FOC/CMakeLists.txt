@@ -69,10 +69,14 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Foc/FocCurrent.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Foc/FocFilter.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Foc/FocPID.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Foc_Vesc/foc_core.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Foc_Vesc/foc_current.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Foc_Vesc/foc_math.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Foc_Vesc/utils.c
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/Key.c
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/Led.c
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/MotorApp.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/APP/Com.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Protocol/Com.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Protocol/Fifo.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Protocol/Justfloat.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Protocol/Protocol.c
@@ -106,6 +110,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/System/
     ${CMAKE_CURRENT_SOURCE_DIR}/Motor/
     ${CMAKE_CURRENT_SOURCE_DIR}/Foc/
+    ${CMAKE_CURRENT_SOURCE_DIR}/Foc_Vesc/
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/
     ${CMAKE_CURRENT_SOURCE_DIR}/Protocol/
     ${CMAKE_CURRENT_SOURCE_DIR}/Sensor/

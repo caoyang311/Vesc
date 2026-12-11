@@ -81,24 +81,24 @@ void Adc_Stop(void)
     Adc1_Stop();
 }
 
-void Adc_ReadChannel(Adc_ChannelType ChannelId, Adc_ValueType *Value)
+void Adc_ReadChannel(Adc_ChannelType ChannelId, float *Value)
 {
     switch (ChannelId)
     {
     case ADC_CH_ID_PHASE_U_CURRENT:
-        *Value = Adc2_DmaBuffer[ADC2_PHASE_U_CURRENT_INDEX];
+        *Value = (float)Adc2_DmaBuffer[ADC2_PHASE_U_CURRENT_INDEX];
         break;
     case ADC_CH_ID_PHASE_V_CURRENT:
-        *Value = Adc2_DmaBuffer[ADC2_PHASE_V_CURRENT_INDEX];
+        *Value = (float)Adc2_DmaBuffer[ADC2_PHASE_V_CURRENT_INDEX];
         break;
     case ADC_CH_ID_PHASE_W_CURRENT:
-        *Value = Adc2_DmaBuffer[ADC2_PHASE_W_CURRENT_INDEX];
+        *Value = (float)Adc2_DmaBuffer[ADC2_PHASE_W_CURRENT_INDEX];
         break;
     case ADC_CH_ID_DC_BUS_VOLTAGE:
-        *Value = Adc1_DmaBuffer[ADC1_DC_BUS_VOLTAGE_INDEX];
+        *Value = (float)Adc1_DmaBuffer[ADC1_DC_BUS_VOLTAGE_INDEX];
         break;
     case ADC_CH_ID_POWER_STAGE_TEMP:
-        *Value = Adc1_DmaBuffer[ADC1_POWER_STAGE_TEMP_INDEX];
+        *Value = (float)Adc1_DmaBuffer[ADC1_POWER_STAGE_TEMP_INDEX];
         break;
     default:
         break;

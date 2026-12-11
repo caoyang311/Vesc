@@ -49,7 +49,7 @@ void Adc2_Stop(void);
  * @param[out] Value 原始采样值，读取失败时保持不变。
  * @return 成功、未初始化、参数无效、尚无采样或对应 ADC 故障。
  */
-void Adc_ReadChannel(Adc_ChannelType ChannelId, Adc_ValueType *Value);
+void Adc_ReadChannel(Adc_ChannelType ChannelId, float *Value);
 
 /** @brief 由统一回调模块转发的 ADC DMA 完成事件。 */
 void Adc_ConvCpltHandler(void);

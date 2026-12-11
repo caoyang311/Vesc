@@ -79,7 +79,7 @@ bool Motor_GetIsRunning(void)
  */
 float Motor_GetDcBusVoltage(void)
 {
-    Adc_ValueType adc_value = 0U;
+    float adc_value = 0.0F;
 
     Adc_ReadChannel(ADC_CH_ID_DC_BUS_VOLTAGE, &adc_value);
     

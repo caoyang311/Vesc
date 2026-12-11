@@ -56,9 +56,9 @@ void FocCurrent_Init(void)
  */
 void FocCurrent_CalibrateBiasVoltage(void)
 {
-    Adc_ValueType adc_u = 0U;
-    Adc_ValueType adc_v = 0U;
-    Adc_ValueType adc_w = 0U;
+    float adc_u = 0.0F;
+    float adc_v = 0.0F;
+    float adc_w = 0.0F;
     static uint32_t sum_u = 0U;
     static uint32_t sum_v = 0U;
     static uint32_t sum_w = 0U;
@@ -102,9 +102,9 @@ void FocCurrent_CalibrateBiasVoltage(void)
  */
 void FocCurrent_SamplePhaseCurrent(Foc_PhaseCurrentType * phase_current)
 {
-    Adc_ValueType adc_u = 0U;
-    Adc_ValueType adc_v = 0U;
-    Adc_ValueType adc_w = 0U;
+    float adc_u = 0.0F;
+    float adc_v = 0.0F;
+    float adc_w = 0.0F;
     Foc_PhaseCurrentType result = {0};
     uint8_t sector = 0U;
 
